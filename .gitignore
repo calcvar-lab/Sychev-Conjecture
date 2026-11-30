@@ -53,3 +53,4 @@ node_modules/
 .env.*
 !.env.example
 /website/source/figs/*.pdf
+/website/build/tmp/

@@ -24,11 +24,17 @@ jobs:
           persist-credentials: false
       - name: Verify and stage the static site
         run: |
-          test -s website/index.html
+          for f in index.html data.js favicon.svg vendor/THIRD_PARTY_LICENSES vendor/katex/katex.min.js vendor/katex/katex.min.css; do
+            test -s "website/$f"
+          done
+          for d in css js figures vendor/katex/fonts; do
+            test -d "website/$d"
+          done
           test -s paper/article.pdf
           grep -Fq 'href="../paper/article.pdf"' website/index.html
+          grep -Fq '"pdf": "../paper/article.pdf"' website/data.js
           mkdir -p _site/website _site/paper
-          cp website/index.html _site/website/index.html
+          cp -R website/index.html website/data.js website/favicon.svg website/css website/js website/figures website/vendor _site/website/
           cp paper/article.pdf _site/paper/article.pdf
           cat > _site/index.html <<'HTML'
           <!doctype html>

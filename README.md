@@ -32,9 +32,9 @@ Depuis la racine du dépôt, lancer un serveur statique avec Python 3.
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Ouvrir [le Visual Paper local](http://127.0.0.1:8000/website/). La page utilise MathJax et Google Fonts via leurs CDN. Le [guide des sources](website/source/README.md) décrit les fichiers livrés.
+Ouvrir [le Visual Paper local](http://127.0.0.1:8000/website/). La page propose trois profondeurs de lecture, l’aperçu des renvois, les figures de l’article, l’atlas des dépendances, le suivi des hypothèses et le statut Lean de chaque résultat. Elle ne charge aucune ressource externe : les formules sont pré-rendues dans `website/data.js`, et KaTeX 0.16.11 ainsi que ses polices sont fournis dans `website/vendor/`. Le bouton « Read PDF » ouvre `paper/article.pdf`. Le [guide du Visual Paper](website/source/README.md) décrit les fichiers et leur génération.
 
-Pour une future publication GitHub Pages, préparer un répertoire statique contenant `website/index.html` et `paper/article.pdf` à ces emplacements relatifs. Le point d’entrée serait `/Sychev-Conjecture/website/`, et le lien PDF serait résolu sous `/Sychev-Conjecture/paper/`.
+Le workflow manuel `Visual Paper Pages`, lancé avec l’option `publish`, déploie le site sur GitHub Pages. Il publie `website/` sans `build/` ni `source/`, ainsi que `paper/article.pdf`. Le point d’entrée est `https://calcvar-lab.github.io/Sychev-Conjecture/website/`, l’adresse indiquée dans l’article.
 
 ## Organisation
 
@@ -42,7 +42,7 @@ Pour une future publication GitHub Pages, préparer un répertoire statique cont
 | --- | --- |
 | `lean/` | Racine Lake, modules Lean et correspondance avec l’article |
 | `paper/` | PDF, variante et référence du modèle LeanProject |
-| `website/` | Page statique générée et sources, dont le manuscrit TeX et les figures |
+| `website/` | Visual Paper (page, données, styles, scripts, KaTeX, figures), scripts de génération dans `build/` et sources TeX antérieures dans `source/` |
 | `scripts/` | Mise à jour coordonnée des versions Lean et Mathlib |
 | `docs/` | Rapport de migration et configuration du modèle d’origine |
 | `.github/` | CI Lean, modèles de tickets et configuration Dependabot |
@@ -50,4 +50,4 @@ Pour une future publication GitHub Pages, préparer un répertoire statique cont
 
 ## Licence
 
-Le [texte Apache 2.0](LICENSE) provient du projet Lean d’origine. La diffusion de l’article, de ses figures et des ressources du Visual Paper a été autorisée pour ce dépôt et son site.
+Le [texte Apache 2.0](LICENSE) provient du projet Lean d’origine. La diffusion de l’article, de ses figures et des ressources du Visual Paper a été autorisée pour ce dépôt et son site. KaTeX, inclus sans modification dans `website/vendor/`, reste sous licence MIT ([notice](website/vendor/THIRD_PARTY_LICENSES)).
