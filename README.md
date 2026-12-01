@@ -26,7 +26,9 @@ lake build
 
 ## Visual Paper
 
-Depuis la racine du dépôt, lancer un serveur statique avec Python 3.
+Le Visual Paper est en ligne : **[calcvar-lab.github.io/Sychev-Conjecture/website](https://calcvar-lab.github.io/Sychev-Conjecture/website/)**.
+
+Pour le consulter en local, lancer un serveur statique avec Python 3 depuis la racine du dépôt.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
@@ -34,7 +36,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 Ouvrir [le Visual Paper local](http://127.0.0.1:8000/website/). La page propose trois profondeurs de lecture, l’aperçu des renvois, les figures de l’article, l’atlas des dépendances, le suivi des hypothèses et le statut Lean de chaque résultat. Elle ne charge aucune ressource externe : les formules sont pré-rendues dans `website/data.js`, et KaTeX 0.16.11 ainsi que ses polices sont fournis dans `website/vendor/`. Le bouton « Read PDF » ouvre `paper/article.pdf`. Le [guide du Visual Paper](website/source/README.md) décrit les fichiers et leur génération.
 
-Le workflow manuel `Visual Paper Pages`, lancé avec l’option `publish`, déploie le site sur GitHub Pages. Il publie `website/` sans `build/` ni `source/`, ainsi que `paper/article.pdf`. Le point d’entrée est `https://calcvar-lab.github.io/Sychev-Conjecture/website/`, l’adresse indiquée dans l’article.
+Le workflow manuel `Visual Paper Pages`, lancé avec l’option `publish`, déploie le site sur GitHub Pages. Il publie `website/` sans `build/` ni `source/`, ainsi que `paper/article.pdf`. Le point d’entrée est [https://calcvar-lab.github.io/Sychev-Conjecture/website/](https://calcvar-lab.github.io/Sychev-Conjecture/website/), l’adresse indiquée dans l’article.
 
 ## Organisation
 
